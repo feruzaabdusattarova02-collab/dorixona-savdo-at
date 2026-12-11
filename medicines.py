@@ -1,6 +1,10 @@
 ﻿medicines = []
 
 def add_medicine(name, price, quantity):
+    if price <= 0 or quantity < 0:
+        print("Xato: narx musbat, miqdor esa manfiy bo'lmasligi kerak.")
+        return
+
     medicine = {
         "name": name,
         "price": price,
@@ -11,6 +15,10 @@ def add_medicine(name, price, quantity):
 
 def show_medicines():
     print("\n--- Dorilar ro'yxati ---")
+    if not medicines:
+        print("Hozircha dorilar mavjud emas.")
+        return
+
     for medicine in medicines:
         print(
             f"{medicine['name']} | "
