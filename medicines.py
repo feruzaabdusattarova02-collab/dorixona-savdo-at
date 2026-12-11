@@ -25,3 +25,16 @@ def show_medicines():
             f"{medicine['price']} so'm | "
             f"{medicine['quantity']} dona"
         )
+
+def search_medicine(name):
+    for medicine in medicines:
+        if medicine["name"].lower() == name.lower():
+            print(
+                f"Topildi: {medicine['name']} | "
+                f"{medicine['price']} so'm | "
+                f"{medicine['quantity']} dona"
+            )
+            return medicine
+
+    print(f"{name} nomli dori topilmadi.")
+    return None
