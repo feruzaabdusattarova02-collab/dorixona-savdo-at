@@ -16,3 +16,18 @@ def update_stock(medicine, amount):
     medicine["quantity"] += amount
     print(f"{medicine['name']} qoldig'i yangilandi: {medicine['quantity']} dona.")
     return True
+
+def check_low_stock(medicines, limit=5):
+    print("\n--- Kam qolgan dorilar ---")
+    found = False
+
+    for medicine in medicines:
+        if medicine["quantity"] <= limit:
+            print(
+                f"DIQQAT: {medicine['name']} "
+                f"uchun faqat {medicine['quantity']} dona qoldi!"
+            )
+            found = True
+
+    if not found:
+        print("Kam qolgan dorilar mavjud emas.")
